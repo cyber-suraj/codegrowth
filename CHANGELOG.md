@@ -31,6 +31,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Count Cargo dependencies declared as individual tables, without counting workspace version pins (#215).
+
 - Numbers from 999,500 to 999,999 now show as `1M` instead of `1000k` in tables and the README (#188).
 
 ## [0.3.0] - 2026-12-10
