@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Limit snapshot history with the `window` setting or `--since` (#97).
+
 - Respect Linguist generated, vendored and documentation attributes in snapshots, diffs and prune (#206).
 - Document all CLI exit codes in one place, with a CI example (#194).
 
