@@ -62,15 +62,22 @@ function countGoMod(text) {
   return n;
 }
 
-function countTomlSections(text, header) {
-  let n = 0;
+export function tomlSectionKeys(text, header) {
+  const keys = [];
   let inSection = false;
   for (const raw of text.split(/\r?\n/)) {
     const l = raw.replace(/#.*/, '').trim();
     if (l.startsWith('[')) inSection = header.test(l);
-    else if (inSection && /^[A-Za-z0-9_.-]+\s*=/.test(l)) n++;
+    else if (inSection) {
+      const m = /^([A-Za-z0-9_.-]+)\s*=/.exec(l);
+      if (m) keys.push(m[1]);
+    }
   }
-  return n;
+  return keys;
+}
+
+function countTomlSections(text, header) {
+  return tomlSectionKeys(text, header).length;
 }
 
 function countPyproject(text) {

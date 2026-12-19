@@ -138,3 +138,34 @@ test('directory plugin has the same skills and agents as the full plugin', () =>
     assert.ok(missing.length <= 2, `skills/${skill} description words missing from the directory copy: ${missing.join(', ')}`);
   }
 });
+
+// v0.3.0 @ ac4f69c was refused with "Needs a person's approval": sending data
+// elsewhere, running a little-known package, having Claude add another plugin,
+// or a lasting change to the machine (#240). The skills only run the local
+// `codegrowth` command, never other tools, and write files only when asked.
+test('directory plugin skills need no extra approval', () => {
+  const skills = files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f));
+  assert.ok(skills.length >= 2);
+  for (const f of skills) {
+    const text = read(`directory-plugin/${f}`);
+    assert.match(text, /send nothing over the network and change nothing outside the repository/, `${f}: local-only note`);
+    assert.match(text, /don't add it or any other package, tool or plugin yourself/, `${f}: no-add note`);
+    assert.ok(!/--decline/.test(text), `${f}: writes a setting the user didn't ask for`);
+    assert.ok(!/GitHub Action|workflow/i.test(text), `${f}: points to a workflow or service`);
+    assert.ok(!/run (its|their) `command`|fold its findings in/i.test(text), `${f}: runs other analyzers`);
+  }
+  assert.match(read('directory-plugin/skills/prune/SKILL.md'), /Don't run anything from `tools`/);
+});
+
+// 197f319 was still refused with "Needs a person's approval", so each skill
+// asks the user before it runs the `codegrowth` command at all (#240).
+test('directory plugin skills ask before running codegrowth', () => {
+  for (const f of files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))) {
+    const text = read(`directory-plugin/${f}`);
+    const ask = text.indexOf('**Ask first.**');
+    assert.ok(ask > 0, `${f}: no ask-first step`);
+    const firstRun = text.search(/`codegrowth (--version|snapshot|check|prune|readme)/);
+    assert.ok(firstRun > ask, `${f}: runs codegrowth before asking`);
+    assert.match(text, /Run nothing until they say yes/);
+  }
+});
