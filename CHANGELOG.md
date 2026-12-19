@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- `prune` finds unused Go modules and Rust crates: direct `go.mod` requires no `.go` file imports, and `[dependencies]` crates no `.rs` file uses (dev/build dependencies skipped) (#207).
+
 - Respect Linguist generated, vendored and documentation attributes in snapshots, diffs and prune (#206).
 - Document all CLI exit codes in one place, with a CI example (#194).
 

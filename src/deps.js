@@ -79,7 +79,11 @@ function countTomlSections(text, header, entryHeader) {
     }
     else if (inSection && /^[A-Za-z0-9_.-]+\s*=/.test(l)) n++;
   }
-  return n;
+  return keys;
+}
+
+function countTomlSections(text, header) {
+  return tomlSectionKeys(text, header).length;
 }
 
 function countPyproject(text) {
