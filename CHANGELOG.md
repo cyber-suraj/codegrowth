@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Show dependency history and changes separately (#76).
 - Show source line mix by extension (#81).
 
 ### Changed
