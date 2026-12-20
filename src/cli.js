@@ -170,7 +170,9 @@ export function snapshotTable(snap) {
   const since = snap.points.length > 1 ? `, ${fmtPct(pctChange(first.totals.total, last.totals.total))} since ${first.label}` : '';
   const spark = snap.points.length > 1 ? `${sparkText(snap.points.map((p) => p.totals.total))}  ` : '';
   const summary = `${spark}${fmtNum(last.totals.total)} lines in ${last.files} files${since} (by ${snap.by})`;
-  return `${textTable(['point', 'source', 'tests', 'docs', 'config', 'total', 'deps'], rows)}\n\n${summary}`;
+  const depDelta = snap.points.length > 1 ? last.deps - snap.points.at(-2).deps : 0;
+  const depNote = depDelta ? '\nDependencies: ' + (depDelta > 0 ? '+' : '') + fmtNum(depDelta) + ' since ' + snap.points.at(-2).label : '';
+  return `${textTable(['point', 'source', 'tests', 'docs', 'config', 'total', 'deps'], rows)}\n\n${summary}` + depNote;
 }
 
 // `readme --decline`: remember "don't offer the README block" for this repo

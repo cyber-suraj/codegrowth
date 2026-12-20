@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Show dependency history and changes separately (#76).
+
 ### Changed
 
 - The directory plugin's skills ask the user before they run the `codegrowth` command at all (#240).
