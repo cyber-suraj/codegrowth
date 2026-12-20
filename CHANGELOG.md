@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
-- Document settings and their overrides in one reference (#91).
+- Show source line mix by extension (#81).
 
 ### Changed
 
