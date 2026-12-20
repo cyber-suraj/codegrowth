@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
-- Limit snapshot history with the `window` setting or `--since` (#97).
+- Document settings and their overrides in one reference (#91).
 
 ### Changed
 
