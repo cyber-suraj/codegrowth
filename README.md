@@ -144,12 +144,15 @@ From a clone of this repo, `node cli/codegrowth.js <command>` does the same thin
 
 ## Configuration
 
+See the [settings reference](docs/settings.md) for defaults, plugin options and CLI overrides.
+
 Run `codegrowth init` to create `.codegrowth.json` in the repo root. Editors can use the `$schema` line for autocomplete and typo checks. If you already have a config, copy just that line. Every key is optional:
 
 ```json
 {
   "$schema": "https://raw.githubusercontent.com/nolawi/codegrowth/main/schema/codegrowth.schema.json",
   "points": 8,
+  "window": "all",
   "by": "auto",
   "compareTo": "previous",
   "ignore": ["fixtures/", "*.snap"],
