@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { classify, countLines, isCodeFile } from '../src/classify.js';
-import { countDeps } from '../src/deps.js';
 import { DEFAULT_CONFIG, merge } from '../src/config.js';
 
 const cfg = merge(DEFAULT_CONFIG, {});
